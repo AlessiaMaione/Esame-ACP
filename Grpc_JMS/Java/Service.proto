@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+
+service Service{
+    rpc deploy (task) returns (StringMessage);
+    rpc stop_all (StringMessage) returns (StringMessage);
+}
+
+message task{
+    int64 id = 1;
+    string name = 2;
+    string type = 3;
+}
+
+message StringMessage{
+    string value = 1;
+}

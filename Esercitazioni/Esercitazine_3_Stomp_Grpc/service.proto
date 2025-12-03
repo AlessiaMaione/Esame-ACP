@@ -1,0 +1,22 @@
+
+
+syntax = "proto3";
+
+service Service{
+    rpc Preleva (Empty) returns (Item);
+    rpc Deposita (Item) returns (StringMessage);
+    rpc Svuota (Empty) returns (stream Item);
+}
+
+message Item{
+    int64 id  = 1;
+    string prduct = 2;
+}
+
+message StringMessage{
+    string value = 1;
+}
+
+message Empty{
+
+}

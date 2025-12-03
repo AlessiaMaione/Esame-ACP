@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+service Sensor{
+    rpc Stream_temp (stream Temp) returns (stream StringMessage);
+    rpc get_average (Empty) returns (Media);
+}
+
+message Temp{
+    int64 temperatura = 1;
+}
+
+message Media{
+    float mean = 1;
+}
+
+message StringMessage{
+    string risposta = 1;
+}
+
+message Empty{
+
+}
