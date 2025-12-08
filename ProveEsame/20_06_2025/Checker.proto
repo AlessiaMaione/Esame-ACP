@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+service Checker{
+    rpc Stream_Temp (stream Temperatura) returns (StringMessage);
+    rpc get_Average (Empty) returns (Media);
+}
+
+
+message Temperatura{
+    int64 temperatura = 1;
+}
+
+message StringMessage{
+    string message = 1;
+}
+
+message Media{
+    float media = 1;
+}
+
+message Empty{
+
+}

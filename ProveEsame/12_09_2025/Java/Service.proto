@@ -1,0 +1,27 @@
+/* File .proto per la definizione del servizio gRPC ClusterManager.
+   Il servizio espone due metodi: deploy e stop_all. 
+   Il candidato implementi un sistema distribuito in Java e Python per l'avvio e la terminazione di task
+   remoti basato su Java gRPC e JMS/STOMP. */
+
+   syntax = "proto3";
+
+   option java_multiple_files = true;
+   option java_package = "Java";
+   //option java_outer_classname = "ClusterProto";
+   
+   service Service {
+     rpc deploy (Task) returns (Empty);
+     rpc stop_all (StopRequest) returns (Empty);
+   }
+   
+   message Task {
+     int32 id = 1;
+     string name = 2;
+     string type = 3;
+   }
+   
+   message StopRequest {
+     string type = 1;
+   }
+   
+   message Empty {}

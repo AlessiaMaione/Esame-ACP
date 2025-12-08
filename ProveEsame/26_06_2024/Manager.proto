@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+service Manager{
+    rpc sell (Laptop) returns (Message);
+    rpc buy (Empty) returns (Prodotto);
+}
+
+message Laptop{
+    int64 serial_number = 1;
+}
+
+message Message{
+    bool message = 1;
+}
+
+message Prodotto{
+    int64 id = 1;
+}
+
+message Empty{
+
+}
